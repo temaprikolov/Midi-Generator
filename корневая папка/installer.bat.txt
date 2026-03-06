@@ -1,0 +1,31 @@
+@echo off
+chcp 65001 >nul
+title MidiGenerator Installer
+color 0A
+
+echo ========================================
+echo      MidiGenerator Installer
+echo      by temaprikolov
+echo ========================================
+echo.
+
+:: Проверка Python
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] Python not found!
+    echo.
+    echo Download Python from: https://www.python.org/downloads/
+    start https://www.python.org/downloads/
+    pause
+    exit /b 1
+)
+
+:: Запуск установщика
+echo Starting setup wizard...
+python setup.py
+
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Setup failed!
+    pause
+)
